@@ -84,7 +84,7 @@ export interface Reservation {
   reservation_date: string;
   start_time: string;
   end_time: string;
-  status: 'pending' | 'confirmed' | 'cancelled' | 'completed';
+  status: 'pending' | 'confirmed' | 'canceled' | 'completed';
   created_at: string;
   updated_at: string;
 }

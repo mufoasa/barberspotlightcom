@@ -32,13 +32,13 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
 
   // Filter reservations based on date
   const upcomingReservations = reservations.filter(
-    r => r.reservation_date >= todayStr && r.status !== 'cancelled'
+    r => r.reservation_date >= todayStr && r.status !== 'canceled'
   );
   const pastReservations = reservations.filter(
-    r => r.reservation_date < todayStr || r.status === 'cancelled'
+    r => r.reservation_date < todayStr || r.status === 'canceled'
   );
 
-  async function updateStatus(id: string, status: 'confirmed' | 'cancelled' | 'completed') {
+  async function updateStatus(id: string, status: 'confirmed' | 'canceled' | 'completed') {
     setIsUpdating(id);
     try {
       const response = await fetch(`/api/reservations/${id}`, {
@@ -81,7 +81,7 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
   const statusColors: Record<string, string> = {
     pending: 'bg-yellow-100 text-yellow-800',
     confirmed: 'bg-green-100 text-green-800',
-    cancelled: 'bg-red-100 text-red-800',
+    canceled: 'bg-red-100 text-red-800',
     completed: 'bg-blue-100 text-blue-800',
   };
 
@@ -147,7 +147,7 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
                   <Button
                     size="sm"
                     variant="destructive"
-                    onClick={() => updateStatus(reservation.id, 'cancelled')}
+                    onClick={() => updateStatus(reservation.id, 'canceled')}
                     disabled={isUpdating === reservation.id}
                   >
                     {t.dashboard.reservations.cancel}
@@ -166,7 +166,7 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
                   <Button
                     size="sm"
                     variant="destructive"
-                    onClick={() => updateStatus(reservation.id, 'cancelled')}
+                    onClick={() => updateStatus(reservation.id, 'canceled')}
                     disabled={isUpdating === reservation.id}
                   >
                     {t.dashboard.reservations.cancel}
