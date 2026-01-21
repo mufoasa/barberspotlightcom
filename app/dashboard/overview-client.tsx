@@ -23,6 +23,15 @@ export function DashboardOverviewClient({ stats }: { stats: DashboardStats }) {
       
       <main className="flex-1 p-4 md:p-8">
         <div className="max-w-6xl mx-auto">
+        <div className="mb-6 flex justify-center">
+      <div className="max-w-xl rounded-lg border border-blue-200 bg-blue-50 px-6 py-4 text-center text-blue-900">
+        <p className="text-sm md:text-base">
+          <strong>BarberSpotlight (Beta)</strong> is currently free to use 🎉
+          <br />
+          Enjoy all features during the beta period. We will introduce pricing or subscription plans as we move further down the road!
+        </p>
+      </div>
+    </div>
           <div className="mb-8">
             <h1 className="text-2xl md:text-3xl font-bold">{t.dashboard.overview.title}</h1>
             <p className="text-muted-foreground">
