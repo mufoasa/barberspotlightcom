@@ -30,16 +30,26 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
   const today = new Date();
   const todayStr = today.toISOString().split('T')[0];
 
+  // Helper to normalize date to string format YYYY-MM-DD
+  function getDateStr(date: string | Date): string {
+    if (date instanceof Date) {
+      return date.toISOString().split('T')[0];
+    }
+    // If it's already a string, just take the date part
+    return String(date).split('T')[0];
+  }
+
   // Filter reservations based on date
   const upcomingReservations = reservations.filter(
-    r => r.reservation_date >= todayStr && r.status !== 'canceled'
+    r => getDateStr(r.reservation_date) >= todayStr && r.status !== 'canceled'
   );
   const pastReservations = reservations.filter(
-    r => r.reservation_date < todayStr || r.status === 'canceled'
+    r => getDateStr(r.reservation_date) < todayStr || r.status === 'canceled'
   );
 
-  async function updateStatus(id: string, status: 'confirmed' | 'canceled' | 'completed') {
-    setIsUpdating(id);
+  async function updateStatus(id: string | number, status: 'confirmed' | 'canceled' | 'completed') {
+    const idStr = String(id);
+    setIsUpdating(idStr);
     try {
       const response = await fetch(`/api/reservations/${id}`, {
         method: 'PATCH',
@@ -58,7 +68,8 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
     }
   }
 
-  function formatDate(dateStr: string) {
+  function formatDate(dateVal: string | Date) {
+    const dateStr = getDateStr(dateVal);
     const date = new Date(dateStr + 'T00:00:00');
     return date.toLocaleDateString(locale === 'de' ? 'de-DE' : locale === 'sq' ? 'sq-AL' : 'en-US', {
       weekday: 'short',
@@ -140,7 +151,7 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
                   <Button
                     size="sm"
                     onClick={() => updateStatus(reservation.id, 'confirmed')}
-                    disabled={isUpdating === reservation.id}
+                    disabled={isUpdating === String(reservation.id)}
                   >
                     {t.dashboard.reservations.confirm}
                   </Button>
@@ -148,7 +159,7 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
                     size="sm"
                     variant="destructive"
                     onClick={() => updateStatus(reservation.id, 'canceled')}
-                    disabled={isUpdating === reservation.id}
+                    disabled={isUpdating === String(reservation.id)}
                   >
                     {t.dashboard.reservations.cancel}
                   </Button>
@@ -159,7 +170,7 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
                   <Button
                     size="sm"
                     onClick={() => updateStatus(reservation.id, 'completed')}
-                    disabled={isUpdating === reservation.id}
+                    disabled={isUpdating === String(reservation.id)}
                   >
                     {t.dashboard.reservations.complete}
                   </Button>
@@ -167,7 +178,7 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
                     size="sm"
                     variant="destructive"
                     onClick={() => updateStatus(reservation.id, 'canceled')}
-                    disabled={isUpdating === reservation.id}
+                    disabled={isUpdating === String(reservation.id)}
                   >
                     {t.dashboard.reservations.cancel}
                   </Button>
@@ -204,36 +215,38 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
       <DashboardSidebar />
       
       <main className="flex-1 p-4 md:p-8">
-        <div className="mb-6">
-          <h1 className="text-2xl md:text-3xl font-bold">{t.dashboard.reservations.title}</h1>
-        </div>
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-6">
+            <h1 className="text-2xl md:text-3xl font-bold">{t.dashboard.reservations.title}</h1>
+          </div>
 
-        <Card>
-          <CardContent className="p-0">
-            <Tabs defaultValue="upcoming">
-              <TabsList className="w-full justify-start rounded-none border-b bg-transparent p-0">
-                <TabsTrigger 
-                  value="upcoming" 
-                  className="flex-1 md:flex-none rounded-none border-b-2 border-transparent data-[state=active]:border-primary"
-                >
-                  {t.dashboard.reservations.upcoming} ({upcomingReservations.length})
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="past"
-                  className="flex-1 md:flex-none rounded-none border-b-2 border-transparent data-[state=active]:border-primary"
-                >
-                  {t.dashboard.reservations.past} ({pastReservations.length})
-                </TabsTrigger>
-              </TabsList>
-              <TabsContent value="upcoming" className="m-0">
-                <ReservationList items={upcomingReservations} />
-              </TabsContent>
-              <TabsContent value="past" className="m-0">
-                <ReservationList items={pastReservations} />
-              </TabsContent>
-            </Tabs>
-          </CardContent>
-        </Card>
+          <Card>
+            <CardContent className="p-0">
+              <Tabs defaultValue="upcoming">
+                <TabsList className="w-full justify-start rounded-none border-b bg-transparent p-0">
+                  <TabsTrigger 
+                    value="upcoming" 
+                    className="flex-1 md:flex-none rounded-none border-b-2 border-transparent data-[state=active]:border-primary"
+                  >
+                    {t.dashboard.reservations.upcoming} ({upcomingReservations.length})
+                  </TabsTrigger>
+                  <TabsTrigger 
+                    value="past"
+                    className="flex-1 md:flex-none rounded-none border-b-2 border-transparent data-[state=active]:border-primary"
+                  >
+                    {t.dashboard.reservations.past} ({pastReservations.length})
+                  </TabsTrigger>
+                </TabsList>
+                <TabsContent value="upcoming" className="m-0">
+                  <ReservationList items={upcomingReservations} />
+                </TabsContent>
+                <TabsContent value="past" className="m-0">
+                  <ReservationList items={pastReservations} />
+                </TabsContent>
+              </Tabs>
+            </CardContent>
+          </Card>
+        </div>
       </main>
     </div>
   );

@@ -152,179 +152,181 @@ export function StaffClient({ staff, profileId }: StaffClientProps) {
       <DashboardSidebar />
       
       <main className="flex-1 p-4 md:p-8">
-        <div className="flex items-center justify-between mb-8">
-          <h1 className="text-2xl md:text-3xl font-bold">{t.dashboard.staff.title}</h1>
-          <Dialog open={isDialogOpen} onOpenChange={(open) => {
-            setIsDialogOpen(open);
-            if (!open) resetForm();
-          }}>
-            <DialogTrigger asChild>
-              <Button>
-                <Plus className="h-4 w-4 mr-2" />
-                {t.dashboard.staff.addStaff}
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="max-w-lg">
-              <DialogHeader>
-                <DialogTitle>
-                  {editingStaff ? t.dashboard.staff.editStaff : t.dashboard.staff.addStaff}
-                </DialogTitle>
-              </DialogHeader>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <Label htmlFor="name">{t.dashboard.staff.name}</Label>
-                  <Input
-                    id="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="john@example.com"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="phone">Phone</Label>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+1 234 567 890"
-                  />
-                </div>
-                <div className="flex items-center gap-2">
-                  <Switch
-                    id="active"
-                    checked={isActive}
-                    onCheckedChange={setIsActive}
-                  />
-                  <Label htmlFor="active">{t.dashboard.staff.active}</Label>
-                </div>
-                
-                <div>
-                  <Label className="mb-2 block">{t.dashboard.staff.availability}</Label>
-                  <div className="space-y-2">
-                    {DAYS.map((day, index) => {
-                      const dayAvail = availability.find(a => a.day === index);
-                      return (
-                        <div key={day} className="flex items-center gap-2">
-                          <Switch
-                            checked={!!dayAvail}
-                            onCheckedChange={() => toggleDay(index)}
-                          />
-                          <span className="w-24 text-sm">{day}</span>
-                          {dayAvail && (
-                            <>
-                              <Input
-                                type="time"
-                                value={dayAvail.start}
-                                onChange={(e) => updateDayTime(index, 'start', e.target.value)}
-                                className="w-28"
-                              />
-                              <span>-</span>
-                              <Input
-                                type="time"
-                                value={dayAvail.end}
-                                onChange={(e) => updateDayTime(index, 'end', e.target.value)}
-                                className="w-28"
-                              />
-                            </>
-                          )}
-                        </div>
-                      );
-                    })}
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center justify-between mb-8">
+            <h1 className="text-2xl md:text-3xl font-bold">{t.dashboard.staff.title}</h1>
+            <Dialog open={isDialogOpen} onOpenChange={(open) => {
+              setIsDialogOpen(open);
+              if (!open) resetForm();
+            }}>
+              <DialogTrigger asChild>
+                <Button>
+                  <Plus className="h-4 w-4 mr-2" />
+                  {t.dashboard.staff.addStaff}
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-lg">
+                <DialogHeader>
+                  <DialogTitle>
+                    {editingStaff ? t.dashboard.staff.editStaff : t.dashboard.staff.addStaff}
+                  </DialogTitle>
+                </DialogHeader>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div>
+                    <Label htmlFor="name">{t.dashboard.staff.name}</Label>
+                    <Input
+                      id="name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      required
+                    />
                   </div>
-                </div>
-
-                <div className="flex justify-end gap-2">
-                  <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
-                    {t.common.cancel}
-                  </Button>
-                  <Button type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? t.common.loading : t.common.save}
-                  </Button>
-                </div>
-              </form>
-            </DialogContent>
-          </Dialog>
-        </div>
-
-        {staff.length === 0 ? (
-          <Card>
-            <CardContent className="py-12 text-center">
-              <Users className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-              <p className="text-muted-foreground">No staff members yet. Add your first staff member!</p>
-            </CardContent>
-          </Card>
-        ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {staff.map((member) => (
-              <Card key={member.id}>
-                <CardContent className="pt-6">
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-3">
-                      <Avatar className="h-12 w-12">
-                        <AvatarImage src={member.profile_image_url || undefined} />
-                        <AvatarFallback>
-                          <User className="h-5 w-5" />
-                        </AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <p className="font-medium">{member.name}</p>
-                        {member.email && (
-                          <p className="text-sm text-muted-foreground">{member.email}</p>
-                        )}
-                        <span className={`text-xs px-2 py-0.5 rounded ${
-                          member.is_active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
-                        }`}>
-                          {member.is_active ? 'Active' : 'Inactive'}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex gap-1">
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => openEditDialog(member)}
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => handleDelete(member.id)}
-                      >
-                        <Trash2 className="h-4 w-4 text-destructive" />
-                      </Button>
-                    </div>
+                  <div>
+                    <Label htmlFor="email">Email</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="john@example.com"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="phone">Phone</Label>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+1 234 567 890"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Switch
+                      id="active"
+                      checked={isActive}
+                      onCheckedChange={setIsActive}
+                    />
+                    <Label htmlFor="active">{t.dashboard.staff.active}</Label>
                   </div>
                   
-                  {member.availability.length > 0 && (
-                    <div className="mt-4 pt-4 border-t">
-                      <p className="text-sm font-medium mb-2">{t.dashboard.staff.availability}</p>
-                      <div className="text-xs text-muted-foreground space-y-1">
-                        {member.availability.map((a) => (
-                          <div key={a.id} className="flex justify-between">
-                            <span>{DAYS[a.day_of_week]}</span>
-                            <span>{a.start_time} - {a.end_time}</span>
+                  <div>
+                    <Label className="mb-2 block">{t.dashboard.staff.availability}</Label>
+                    <div className="space-y-2">
+                      {DAYS.map((day, index) => {
+                        const dayAvail = availability.find(a => a.day === index);
+                        return (
+                          <div key={day} className="flex items-center gap-2">
+                            <Switch
+                              checked={!!dayAvail}
+                              onCheckedChange={() => toggleDay(index)}
+                            />
+                            <span className="w-24 text-sm">{day}</span>
+                            {dayAvail && (
+                              <>
+                                <Input
+                                  type="time"
+                                  value={dayAvail.start}
+                                  onChange={(e) => updateDayTime(index, 'start', e.target.value)}
+                                  className="w-28"
+                                />
+                                <span>-</span>
+                                <Input
+                                  type="time"
+                                  value={dayAvail.end}
+                                  onChange={(e) => updateDayTime(index, 'end', e.target.value)}
+                                  className="w-28"
+                                />
+                              </>
+                            )}
                           </div>
-                        ))}
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end gap-2">
+                    <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
+                      {t.common.cancel}
+                    </Button>
+                    <Button type="submit" disabled={isSubmitting}>
+                      {isSubmitting ? t.common.loading : t.common.save}
+                    </Button>
+                  </div>
+                </form>
+              </DialogContent>
+            </Dialog>
+          </div>
+
+          {staff.length === 0 ? (
+            <Card>
+              <CardContent className="py-12 text-center">
+                <Users className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                <p className="text-muted-foreground">No staff members yet. Add your first staff member!</p>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {staff.map((member) => (
+                <Card key={member.id}>
+                  <CardContent className="pt-6">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-center gap-3">
+                        <Avatar className="h-12 w-12">
+                          <AvatarImage src={member.profile_image_url || undefined} />
+                          <AvatarFallback>
+                            <User className="h-5 w-5" />
+                          </AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <p className="font-medium">{member.name}</p>
+                          {member.email && (
+                            <p className="text-sm text-muted-foreground">{member.email}</p>
+                          )}
+                          <span className={`text-xs px-2 py-0.5 rounded ${
+                            member.is_active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                          }`}>
+                            {member.is_active ? 'Active' : 'Inactive'}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="flex gap-1">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => openEditDialog(member)}
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => handleDelete(member.id)}
+                        >
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
                       </div>
                     </div>
-                  )}
-                </CardContent>
-              </Card>
+                    
+                    {member.availability.length > 0 && (
+                      <div className="mt-4 pt-4 border-t">
+                        <p className="text-sm font-medium mb-2">{t.dashboard.staff.availability}</p>
+                        <div className="text-xs text-muted-foreground space-y-1">
+                          {member.availability.map((a) => (
+                            <div key={a.id} className="flex justify-between">
+                              <span>{DAYS[a.day_of_week]}</span>
+                              <span>{a.start_time} - {a.end_time}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
             ))}
           </div>
         )}
+        </div>
       </main>
     </div>
   );

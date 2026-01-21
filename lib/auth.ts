@@ -59,12 +59,18 @@ export async function getCurrentBarber(): Promise<(Barber & { profile: BarberPro
     return null;
   }
   
+  // Convert string barberId to integer for database query
+  const numericBarberId = parseInt(session.barberId, 10);
+  if (isNaN(numericBarberId)) {
+    return null;
+  }
+  
   const barbers = await sql`
     SELECT b.*, bp.id as profile_id, bp.shop_name, bp.slug, bp.description, 
            bp.address, bp.city, bp.country, bp.phone, bp.currency, bp.locale, bp.timezone
     FROM barbers b
     LEFT JOIN barber_profiles bp ON b.id = bp.barber_id
-    WHERE b.id = ${session.barberId}
+    WHERE b.id = ${numericBarberId}
   `;
   
   if (barbers.length === 0) {

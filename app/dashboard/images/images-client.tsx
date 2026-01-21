@@ -93,72 +93,74 @@ export function ImagesClient({ images }: ImagesClientProps) {
       <DashboardSidebar />
       
       <main className="flex-1 p-4 md:p-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
-          <h1 className="text-2xl md:text-3xl font-bold">{t.dashboard.images?.title || 'Shop Images'}</h1>
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+            <h1 className="text-2xl md:text-3xl font-bold">{t.dashboard.images?.title || 'Shop Images'}</h1>
           
-          <div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              multiple
-              onChange={handleUpload}
-              className="hidden"
-              id="image-upload"
-            />
-            <Label htmlFor="image-upload" className="cursor-pointer">
-              <Button asChild disabled={isUploading}>
-                <span>
-                  <Upload className="h-4 w-4 mr-2" />
-                  {isUploading ? 'Uploading...' : (t.dashboard.images?.upload || 'Upload Images')}
-                </span>
-              </Button>
-            </Label>
+            <div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleUpload}
+                className="hidden"
+                id="image-upload"
+              />
+              <Label htmlFor="image-upload" className="cursor-pointer">
+                <Button asChild disabled={isUploading}>
+                  <span>
+                    <Upload className="h-4 w-4 mr-2" />
+                    {isUploading ? 'Uploading...' : (t.dashboard.images?.upload || 'Upload Images')}
+                  </span>
+                </Button>
+              </Label>
+            </div>
           </div>
-        </div>
 
-        {images.length === 0 ? (
-          <Card>
-            <CardContent className="py-12 text-center">
-              <ImageIcon className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-              <p className="text-muted-foreground">
-                {t.dashboard.images?.noImages || 'No images yet. Upload images to showcase your shop.'}
-              </p>
-            </CardContent>
-          </Card>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {images.map((image) => (
-              <Card key={image.id} className="overflow-hidden">
-                <div className="relative aspect-video">
-                  <img
-                    src={image.image_url || "/placeholder.svg"}
-                    alt={image.alt_text || 'Shop image'}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <CardContent className="p-4">
-                  <div className="flex items-center justify-between">
-                    <Input
-                      value={image.alt_text || ''}
-                      placeholder="Alt text"
-                      className="text-sm flex-1 mr-2"
-                      readOnly
+          {images.length === 0 ? (
+            <Card>
+              <CardContent className="py-12 text-center">
+                <ImageIcon className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                <p className="text-muted-foreground">
+                  {t.dashboard.images?.noImages || 'No images yet. Upload images to showcase your shop.'}
+                </p>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {images.map((image) => (
+                <Card key={image.id} className="overflow-hidden">
+                  <div className="relative aspect-video">
+                    <img
+                      src={image.image_url || "/placeholder.svg"}
+                      alt={image.alt_text || 'Shop image'}
+                      className="w-full h-full object-cover"
                     />
-                    <Button
-                      variant="destructive"
-                      size="icon"
-                      onClick={() => handleDelete(image.id)}
-                      disabled={deletingId === image.id}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
                   </div>
-                </CardContent>
-              </Card>
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <Input
+                        value={image.alt_text || ''}
+                        placeholder="Alt text"
+                        className="text-sm flex-1 mr-2"
+                        readOnly
+                      />
+                      <Button
+                        variant="destructive"
+                        size="icon"
+                        onClick={() => handleDelete(image.id)}
+                        disabled={deletingId === image.id}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
             ))}
           </div>
         )}
+        </div>
       </main>
     </div>
   );
