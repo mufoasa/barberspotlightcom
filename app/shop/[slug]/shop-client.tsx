@@ -5,7 +5,7 @@ import { Footer } from '@/components/footer';
 import { useLocale } from '@/lib/i18n/context';
 import { formatPrice } from '@/lib/currency';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from '@/components/ui/carousel';
@@ -29,7 +29,7 @@ export function ShopClient({ shop }: ShopClientProps) {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-
+      
       <main className="flex-1">
         {/* Hero / Gallery */}
         <section className="bg-muted">

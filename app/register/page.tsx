@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState } from "react";
+import React from "react"
+
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Header } from '@/components/header';
@@ -51,15 +53,9 @@ export default function RegisterPage() {
         throw new Error(data.error || 'Registration failed');
       }
 
-      // If you require email activation:
-      if (data.requiresEmailVerification) {
-        toast.success('Account created! Please check your email to activate your account.');
-        router.push('/login');
-      } else {
-        toast.success('Account created successfully!');
-        router.push('/dashboard');
-      }
-
+      toast.success('Account created successfully!');
+      router.push('/dashboard');
+      router.refresh();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Registration failed');
     } finally {
@@ -70,6 +66,7 @@ export default function RegisterPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
+      
       <main className="flex-1 flex items-center justify-center py-12 px-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
@@ -153,6 +150,7 @@ export default function RegisterPage() {
           </CardContent>
         </Card>
       </main>
+
       <Footer />
     </div>
   );

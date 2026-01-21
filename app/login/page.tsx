@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState } from "react";
+import React from "react"
+
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Header } from '@/components/header';
@@ -38,11 +40,8 @@ export default function LoginPage() {
       }
 
       toast.success('Welcome back!');
-
-      // Redirect to dashboard immediately after login
       router.push('/dashboard');
-
-      // NO router.refresh() here — it can interfere with client-side navigation
+      router.refresh();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Login failed');
     } finally {

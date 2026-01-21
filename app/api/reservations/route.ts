@@ -1,16 +1,11 @@
 import { sql } from '@/lib/db';
-import { getCurrentBarber } from '@/lib/auth';
 import { NextResponse } from 'next/server';
 
 export async function POST(request: Request) {
   try {
-    const barber = await getCurrentBarber();
-    if (!barber?.profile) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
     const body = await request.json();
     const {
+      profileId,
       staffId,
       serviceId,
       customerName,
@@ -20,45 +15,30 @@ export async function POST(request: Request) {
       endDatetime,
     } = body;
 
-    if (!staffId || !serviceId || !customerName || !customerPhone || !startDatetime || !endDatetime) {
+    if (!profileId || !staffId || !serviceId || !customerName || !customerPhone || !startDatetime || !endDatetime) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
+    // Parse the datetime strings to extract date and time components
     const startDate = new Date(startDatetime);
     const endDate = new Date(endDatetime);
-
-    const reservationDate = [
-      startDate.getFullYear(),
-      String(startDate.getMonth() + 1).padStart(2, '0'),
-      String(startDate.getDate()).padStart(2, '0'),
-    ].join('-');
-
+    
+    // Format date as YYYY-MM-DD
+    const reservationDate = startDate.toISOString().split('T')[0];
+    
+    // Format times as HH:MM:SS
     const startTime = startDate.toTimeString().split(' ')[0];
     const endTime = endDate.toTimeString().split(' ')[0];
 
     const [newReservation] = await sql`
       INSERT INTO reservations (
-        barber_profile_id,
-        staff_id,
-        service_id,
-        customer_name,
-        customer_phone,
-        customer_note,
-        reservation_date,
-        start_time,
-        end_time,
-        status
+        barber_profile_id, staff_id, service_id, 
+        customer_name, customer_phone, customer_note,
+        reservation_date, start_time, end_time, status
       ) VALUES (
-        ${barber.profile.id},
-        ${staffId},
-        ${serviceId},
-        ${customerName},
-        ${customerPhone},
-        ${customerNote || null},
-        ${reservationDate},
-        ${startTime},
-        ${endTime},
-        'pending'
+        ${profileId}, ${staffId}, ${serviceId},
+        ${customerName}, ${customerPhone}, ${customerNote || null},
+        ${reservationDate}, ${startTime}, ${endTime}, 'pending'
       )
       RETURNING id
     `;

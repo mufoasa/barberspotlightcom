@@ -17,5 +17,4 @@ export function formatPrice(amount: number, currency: Currency, locale: Locale):
 export const currencies: { value: Currency; label: string }[] = [
   { value: 'EUR', label: 'Euro (EUR)' },
   { value: 'CHF', label: 'Swiss Franc (CHF)' },
-   { value: 'MKD', label: 'Macedonian Denar (MKD)' },
 ];
