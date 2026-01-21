@@ -12,34 +12,44 @@ export default function BarberSpotlightClient() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 to-background py-20 md:py-32">
-        <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-balance">
-              {t.landing.hero.title}
-            </h1>
-            <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-pretty">
-              {t.landing.hero.subtitle}
-            </p>
-            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild size="lg" className="gap-2">
-                <Link href="/browse">
-                  {t.landing.hero.cta}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link href="/register">{t.nav.register}</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-        
-        {/* Background decoration */}
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl" />
-        </div>
-      </section>
+<section
+  className="relative overflow-hidden bg-gradient-to-b from-primary/5 to-background py-20 md:py-32"
+  style={{
+    backgroundImage: "url('https://img.freepik.com/premium-photo/professional-barber-tools-laid-out-dark-wooden-surface_93675-163571.jpg')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  }}
+>
+  <div className="absolute inset-0 bg-black/40 -z-10" /> {/* optional dark overlay */}
+  
+  <div className="container mx-auto px-6">
+    <div className="max-w-3xl mx-auto text-center">
+      <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white">
+        {t.landing.hero.title}
+      </h1>
+      <p className="mt-6 text-lg md:text-xl text-white/80 max-w-2xl mx-auto">
+        {t.landing.hero.subtitle}
+      </p>
+      <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <Button asChild size="lg" className="gap-2">
+          <Link href="/browse">
+            {t.landing.hero.cta}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Button>
+        <Button asChild variant="outline" size="lg">
+          <Link href="/register">{t.nav.register}</Link>
+        </Button>
+      </div>
+    </div>
+  </div>
+
+  {/* Background decoration */}
+  <div className="absolute inset-0 -z-10 overflow-hidden">
+    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl" />
+  </div>
+</section>
+
 
       {/* Features Section */}
       <section className="py-20 md:py-28">
