@@ -11,19 +11,21 @@ export default function BarberSpotlightClient() {
 
   return (
     <>
-      {/* Hero Section */}
-<section
-  className="relative overflow-hidden bg-gradient-to-b from-primary/5 to-background py-20 md:py-32"
-  style={{
-    backgroundImage: "url('https://img.freepik.com/premium-photo/professional-barber-tools-laid-out-dark-wooden-surface_93675-163571.jpg')",
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-  }}
->
-  <div className="absolute inset-0 bg-black/40 -z-10" /> {/* optional dark overlay */}
-  
+     {/* Hero Section */}
+<section className="relative overflow-hidden py-20 md:py-32">
+  {/* Background Image with subtle blur */}
+  <div
+    className="absolute inset-0 -z-20 bg-center bg-cover filter blur-[2px]"
+    style={{
+      backgroundImage: "url('https://img.freepik.com/premium-photo/professional-barber-tools-laid-out-dark-wooden-surface_93675-163571.jpg')",
+    }}
+  ></div>
+
+  {/* Optional semi-transparent overlay for extra contrast */}
+  <div className="absolute inset-0 -z-10 bg-black/30"></div>
+
   <div className="container mx-auto px-6">
-    <div className="max-w-3xl mx-auto text-center">
+    <div className="max-w-3xl mx-auto text-center relative z-10">
       <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white">
         {t.landing.hero.title}
       </h1>
@@ -49,6 +51,8 @@ export default function BarberSpotlightClient() {
     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl" />
   </div>
 </section>
+
+
 
 
       {/* Features Section */}
