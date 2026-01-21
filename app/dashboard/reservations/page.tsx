@@ -8,7 +8,9 @@ interface ReservationWithDetails extends Reservation {
   staff_name: string;
 }
 
-async function getReservations(profileId: string): Promise<ReservationWithDetails[]> {
+async function getReservations(profileId: number | string): Promise<ReservationWithDetails[]> {
+  const numericId = typeof profileId === 'string' ? parseInt(profileId, 10) : profileId;
+  
   const reservations = await sql`
     SELECT 
       r.*,
@@ -17,7 +19,7 @@ async function getReservations(profileId: string): Promise<ReservationWithDetail
     FROM reservations r
     LEFT JOIN services s ON r.service_id = s.id
     LEFT JOIN staff st ON r.staff_id = st.id
-    WHERE r.barber_profile_id = ${profileId}
+    WHERE r.barber_profile_id = ${numericId}
     ORDER BY r.reservation_date DESC, r.start_time DESC
   `;
   

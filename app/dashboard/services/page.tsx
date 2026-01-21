@@ -3,9 +3,10 @@ import { getCurrentBarber } from '@/lib/auth';
 import { ServicesClient } from './services-client';
 import type { Service } from '@/lib/types';
 
-async function getServices(profileId: string): Promise<Service[]> {
+async function getServices(profileId: number | string): Promise<Service[]> {
+  const numericId = typeof profileId === 'string' ? parseInt(profileId, 10) : profileId;
   const services = await sql`
-    SELECT * FROM services WHERE barber_profile_id = ${profileId} ORDER BY name
+    SELECT * FROM services WHERE barber_profile_id = ${numericId} ORDER BY name
   `;
   return services as Service[];
 }

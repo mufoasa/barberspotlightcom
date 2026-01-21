@@ -28,10 +28,10 @@ export interface BarberProfile {
 
 export interface ShopImage {
   id: string;
-  profile_id: string;
-  url: string;
-  alt: string | null;
-  order_index: number;
+  barber_profile_id: string;
+  image_url: string;
+  alt_text: string | null;
+  display_order: number;
   created_at: string;
 }
 

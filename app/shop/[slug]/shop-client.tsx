@@ -40,8 +40,8 @@ export function ShopClient({ shop }: ShopClientProps) {
                   <CarouselItem key={image.id}>
                     <div className="aspect-[21/9] md:aspect-[3/1]">
                       <img
-                        src={image.url || "/placeholder.svg"}
-                        alt={image.alt || shop.shop_name}
+                        src={image.image_url || "/placeholder.svg"}
+                        alt={image.alt_text || shop.shop_name}
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -133,15 +133,12 @@ export function ShopClient({ shop }: ShopClientProps) {
                   <Card key={member.id} className="text-center">
                     <CardContent className="pt-6">
                       <Avatar className="h-20 w-20 mx-auto mb-4">
-                        <AvatarImage src={member.avatar_url || undefined} alt={member.name} />
+                        <AvatarImage src={member.profile_image_url || undefined} alt={member.name} />
                         <AvatarFallback>
                           <User className="h-8 w-8" />
                         </AvatarFallback>
                       </Avatar>
                       <h3 className="font-semibold">{member.name}</h3>
-                      {member.role && (
-                        <Badge variant="secondary" className="mt-2">{member.role}</Badge>
-                      )}
                     </CardContent>
                   </Card>
                 ))}

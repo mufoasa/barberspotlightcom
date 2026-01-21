@@ -131,10 +131,10 @@ export function ImagesClient({ images }: ImagesClientProps) {
             {images.map((image) => (
               <Card key={image.id} className="overflow-hidden">
                 <div className="relative aspect-video">
-                  <ImageIcon
+                  <img
                     src={image.image_url || "/placeholder.svg"}
                     alt={image.alt_text || 'Shop image'}
-                    className="object-cover"
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 <CardContent className="p-4">

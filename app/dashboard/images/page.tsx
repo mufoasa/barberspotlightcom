@@ -11,10 +11,11 @@ interface ShopImage {
   created_at: string;
 }
 
-async function getShopImages(profileId: string): Promise<ShopImage[]> {
+async function getShopImages(profileId: number | string): Promise<ShopImage[]> {
+  const numericId = typeof profileId === 'string' ? parseInt(profileId, 10) : profileId;
   const images = await sql`
     SELECT * FROM shop_images 
-    WHERE barber_profile_id = ${profileId}
+    WHERE barber_profile_id = ${numericId}
     ORDER BY display_order ASC
   `;
   return images as ShopImage[];

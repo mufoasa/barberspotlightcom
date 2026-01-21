@@ -7,9 +7,10 @@ interface StaffWithAvailability extends Staff {
   availability: StaffAvailability[];
 }
 
-async function getStaff(profileId: string): Promise<StaffWithAvailability[]> {
+async function getStaff(profileId: number | string): Promise<StaffWithAvailability[]> {
+  const numericId = typeof profileId === 'string' ? parseInt(profileId, 10) : profileId;
   const staffRows = await sql`
-    SELECT * FROM staff WHERE barber_profile_id = ${profileId} ORDER BY name
+    SELECT * FROM staff WHERE barber_profile_id = ${numericId} ORDER BY name
   `;
   
   const staff = await Promise.all(
