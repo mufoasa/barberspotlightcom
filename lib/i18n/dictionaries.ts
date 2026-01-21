@@ -71,7 +71,7 @@ const dictionaries = {
       yourDetails: 'Your Details',
       name: 'Full Name',
       email: 'Email',
-      phone: 'Phone (optional)',
+      phone: 'Phone (required for confirmation!)',
       notes: 'Notes (optional)',
       confirm: 'Confirm Booking',
       success: {
@@ -244,7 +244,7 @@ const dictionaries = {
       yourDetails: 'Te Dhenat Tuaja',
       name: 'Emri i Plote',
       email: 'Email',
-      phone: 'Telefoni (opsional)',
+      phone: 'Telefoni (e nevojitur për konfirmim)',
       notes: 'Shenime (opsional)',
       confirm: 'Konfirmo Rezervimin',
       success: {
@@ -417,7 +417,7 @@ const dictionaries = {
       yourDetails: 'Ihre Angaben',
       name: 'Vollstandiger Name',
       email: 'E-Mail',
-      phone: 'Telefon (optional)',
+      phone: 'Telefon (Für die Bestätigung erforderlich)',
       notes: 'Anmerkungen (optional)',
       confirm: 'Buchung Bestatigen',
       success: {
