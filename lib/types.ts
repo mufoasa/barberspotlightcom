@@ -1,6 +1,6 @@
 export type Locale = 'en' | 'sq' | 'de';
 
-export type Currency = 'EUR' | 'CHF';
+export type Currency = 'EUR' | 'CHF' | 'MKD';
 
 export interface Barber {
   id: string;

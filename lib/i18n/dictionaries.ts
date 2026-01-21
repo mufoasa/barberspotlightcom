@@ -110,6 +110,7 @@ const dictionaries = {
         reservations: 'Reservations',
         services: 'Services',
         staff: 'Staff',
+        images: 'Images',
         settings: 'Settings',
       },
       overview: {
@@ -282,6 +283,7 @@ const dictionaries = {
         reservations: 'Rezervimet',
         services: 'Sherbimet',
         staff: 'Stafi',
+        images: 'Imazhet',
         settings: 'Cilesimet',
       },
       overview: {
@@ -454,6 +456,7 @@ const dictionaries = {
         reservations: 'Reservierungen',
         services: 'Dienstleistungen',
         staff: 'Personal',
+        images: 'Bilder',
         settings: 'Einstellungen',
       },
       overview: {

@@ -19,6 +19,7 @@ import {
   LogOut,
   Menu,
   ExternalLink,
+  ImageIcon,
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -27,6 +28,7 @@ const navItems = [
   { href: '/dashboard/reservations', icon: Calendar, labelKey: 'reservations' as const },
   { href: '/dashboard/services', icon: Briefcase, labelKey: 'services' as const },
   { href: '/dashboard/staff', icon: Users, labelKey: 'staff' as const },
+  { href: '/dashboard/images', icon: ImageIcon, labelKey: 'images' as const },
   { href: '/dashboard/settings', icon: Settings, labelKey: 'settings' as const },
 ];
 
@@ -96,6 +98,7 @@ export function DashboardSidebar() {
             {t.nav.logout}
           </Button>
         </div>
+
       </div>
     </div>
   );

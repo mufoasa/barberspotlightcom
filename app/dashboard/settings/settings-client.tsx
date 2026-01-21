@@ -155,6 +155,7 @@ export function SettingsClient({ profile }: SettingsClientProps) {
                     <SelectContent>
                       <SelectItem value="EUR">Euro (EUR)</SelectItem>
                       <SelectItem value="CHF">Swiss Franc (CHF)</SelectItem>
+                      <SelectItem value="MKD">Macedonian Denar (MKD)</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

@@ -12,11 +12,11 @@ async function getReservations(profileId: string): Promise<ReservationWithDetail
   const reservations = await sql`
     SELECT 
       r.*,
-      s.name as service_name,
-      st.name as staff_name
+      COALESCE(s.name, 'Unknown Service') as service_name,
+      COALESCE(st.name, 'Unknown Staff') as staff_name
     FROM reservations r
-    JOIN services s ON r.service_id = s.id
-    JOIN staff st ON r.staff_id = st.id
+    LEFT JOIN services s ON r.service_id = s.id
+    LEFT JOIN staff st ON r.staff_id = st.id
     WHERE r.barber_profile_id = ${profileId}
     ORDER BY r.reservation_date DESC, r.start_time DESC
   `;
