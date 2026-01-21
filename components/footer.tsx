@@ -26,8 +26,12 @@ export function Footer() {
             </Link>
           </nav>
         </div>
-        <div className="mt-8 pt-4 border-t text-center text-sm text-muted-foreground">
+          <div className="mt-8 pt-4 border-t text-center text-sm text-muted-foreground">
           &copy; {currentYear} BarberSpotlight. {t.footer.rights}.
+          <br />
+          <span className="text-xs text-muted-foreground/80">
+            BarberSpotlight is currently under active development. We’re continuously improving the platform to provide the best experience for barbers and customers.
+          </span>
         </div>
       </div>
     </footer>
