@@ -64,7 +64,7 @@ export function ShopClient({ shop }: ShopClientProps) {
 
         {/* Shop Info */}
         <section className="py-8 border-b">
-          <div className="container">
+          <div className="container mx-auto px-6">
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
               <div>
                 <h1 className="text-3xl md:text-4xl font-bold">{shop.shop_name}</h1>
@@ -94,7 +94,7 @@ export function ShopClient({ shop }: ShopClientProps) {
 
         {/* Services */}
         <section className="py-12">
-          <div className="container">
+          <div className="container mx-auto px-6">
             <h2 className="text-2xl font-bold mb-6">{t.shop.services}</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {shop.services.map((service) => (
@@ -126,7 +126,7 @@ export function ShopClient({ shop }: ShopClientProps) {
         {/* Staff */}
         {shop.staff.length > 0 && (
           <section className="py-12 bg-muted/30">
-            <div className="container">
+            <div className="container mx-auto px-6">
               <h2 className="text-2xl font-bold mb-6">{t.shop.staff}</h2>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 {shop.staff.map((member) => (
@@ -149,7 +149,7 @@ export function ShopClient({ shop }: ShopClientProps) {
 
         {/* Book CTA */}
         <section className="py-12">
-          <div className="container text-center">
+          <div className="container mx-auto px-6 text-center">
             <h2 className="text-2xl font-bold mb-4">Ready to book?</h2>
             <p className="text-muted-foreground mb-6">Choose your service and pick a time that works for you.</p>
             <Button asChild size="lg">

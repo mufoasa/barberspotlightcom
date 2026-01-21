@@ -13,7 +13,7 @@ export default function BarberSpotlightClient() {
     <>
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 to-background py-20 md:py-32">
-        <div className="container">
+        <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-balance">
               {t.landing.hero.title}
@@ -43,7 +43,7 @@ export default function BarberSpotlightClient() {
 
       {/* Features Section */}
       <section className="py-20 md:py-28">
-        <div className="container">
+        <div className="container mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
             {t.landing.features.title}
           </h2>
@@ -99,7 +99,7 @@ export default function BarberSpotlightClient() {
 
       {/* Stats Section */}
       <section className="py-16 bg-muted/30">
-        <div className="container">
+        <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center">
               <div className="flex justify-center mb-2">
@@ -135,7 +135,7 @@ export default function BarberSpotlightClient() {
 
       {/* CTA Section */}
       <section className="py-20 md:py-28">
-        <div className="container">
+        <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Ready to grow your barbershop?

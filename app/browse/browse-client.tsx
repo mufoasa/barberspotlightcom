@@ -40,7 +40,7 @@ export function BrowseClient({ shops }: BrowseClientProps) {
       <main className="flex-1">
         {/* Hero */}
         <section className="bg-muted/30 py-12 md:py-16">
-          <div className="container">
+          <div className="container mx-auto px-6">
             <h1 className="text-3xl md:text-4xl font-bold text-center mb-2">
               {t.browse.title}
             </h1>
@@ -63,7 +63,7 @@ export function BrowseClient({ shops }: BrowseClientProps) {
 
         {/* Shop Grid */}
         <section className="py-12">
-          <div className="container">
+          <div className="container mx-auto px-6">
             {filteredShops.length === 0 ? (
               <div className="text-center py-12">
                 <Store className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
