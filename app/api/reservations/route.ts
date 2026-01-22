@@ -30,6 +30,26 @@ export async function POST(request: Request) {
     const startTime = startDate.toTimeString().split(' ')[0];
     const endTime = endDate.toTimeString().split(' ')[0];
 
+    // Check for overlapping reservations (prevent double booking)
+    const existingReservations = await sql`
+      SELECT id FROM reservations
+      WHERE staff_id = ${staffId}
+      AND reservation_date = ${reservationDate}
+      AND status NOT IN ('canceled', 'completed')
+      AND (
+        (start_time <= ${startTime} AND end_time > ${startTime})
+        OR (start_time < ${endTime} AND end_time >= ${endTime})
+        OR (start_time >= ${startTime} AND end_time <= ${endTime})
+      )
+    `;
+
+    if (existingReservations.length > 0) {
+      return NextResponse.json(
+        { error: 'This time slot is already booked. Please choose a different time.' },
+        { status: 409 }
+      );
+    }
+
     const [newReservation] = await sql`
       INSERT INTO reservations (
         barber_profile_id, staff_id, service_id, 

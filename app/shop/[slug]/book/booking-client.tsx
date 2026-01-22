@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { useLocale } from '@/lib/i18n/context';
@@ -15,7 +15,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { toast } from 'sonner';
 import Link from 'next/link';
-import { ArrowLeft, Check, Clock, User, CalendarIcon } from 'lucide-react';
+import { ArrowLeft, Check, Clock, User } from 'lucide-react';
 import type { BarberProfile, Staff, Service, StaffAvailability } from '@/lib/types';
 
 interface StaffWithAvailability extends Staff {
@@ -43,17 +43,44 @@ export function BookingClient({ shop }: BookingClientProps) {
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [customerNote, setCustomerNote] = useState('');
-  const [customerEmail, setCustomerEmail] = useState('');
-  const [notes, setNotes] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [bookedSlots, setBookedSlots] = useState<{ start_time: string; end_time: string }[]>([]);
+  const [isLoadingSlots, setIsLoadingSlots] = useState(false);
 
-  const availableTimeSlots = generateTimeSlots(selectedStaff, selectedDate, selectedService);
+  // Fetch booked slots when staff and date are selected
+  useEffect(() => {
+    async function fetchBookedSlots() {
+      if (!selectedStaff || !selectedDate) {
+        setBookedSlots([]);
+        return;
+      }
+
+      setIsLoadingSlots(true);
+      try {
+        const dateStr = selectedDate.toISOString().split('T')[0];
+        const response = await fetch(`/api/reservations/booked-slots?staffId=${selectedStaff.id}&date=${dateStr}`);
+        if (response.ok) {
+          const data = await response.json();
+          setBookedSlots(data.bookedSlots || []);
+        }
+      } catch (error) {
+        console.error('Error fetching booked slots:', error);
+      } finally {
+        setIsLoadingSlots(false);
+      }
+    }
+
+    fetchBookedSlots();
+  }, [selectedStaff, selectedDate]);
+
+  const availableTimeSlots = generateTimeSlots(selectedStaff, selectedDate, selectedService, bookedSlots);
 
   function generateTimeSlots(
     staff: StaffWithAvailability | null,
     date: Date | undefined,
-    service: Service | null
+    service: Service | null,
+    booked: { start_time: string; end_time: string }[]
   ): string[] {
     if (!staff || !date || !service) return [];
     
@@ -71,7 +98,23 @@ export function BookingClient({ shop }: BookingClientProps) {
     
     while (currentHour < endHour || (currentHour === endHour && currentMin < endMin)) {
       const timeStr = `${currentHour.toString().padStart(2, '0')}:${currentMin.toString().padStart(2, '0')}`;
-      slots.push(timeStr);
+      
+      // Check if this slot overlaps with any booked slot
+      const slotStart = timeStr;
+      const slotEndDate = new Date();
+      slotEndDate.setHours(currentHour, currentMin + service.duration_minutes);
+      const slotEnd = `${slotEndDate.getHours().toString().padStart(2, '0')}:${slotEndDate.getMinutes().toString().padStart(2, '0')}`;
+      
+      const isBooked = booked.some(b => {
+        const bookedStart = b.start_time.substring(0, 5);
+        const bookedEnd = b.end_time.substring(0, 5);
+        // Check for overlap: slot overlaps if it starts before booked ends AND ends after booked starts
+        return slotStart < bookedEnd && slotEnd > bookedStart;
+      });
+      
+      if (!isBooked) {
+        slots.push(timeStr);
+      }
       
       currentMin += 30;
       if (currentMin >= 60) {
@@ -113,14 +156,28 @@ export function BookingClient({ shop }: BookingClientProps) {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to create reservation');
+        const errorData = await response.json();
+        if (response.status === 409) {
+          toast.error(errorData.error || 'This time slot is already booked');
+          // Refresh booked slots
+          const dateStr = selectedDate.toISOString().split('T')[0];
+          const slotsResponse = await fetch(`/api/reservations/booked-slots?staffId=${selectedStaff.id}&date=${dateStr}`);
+          if (slotsResponse.ok) {
+            const data = await slotsResponse.json();
+            setBookedSlots(data.bookedSlots || []);
+          }
+          setSelectedTime(null);
+          setStep('datetime');
+          return;
+        }
+        throw new Error(errorData.error || 'Failed to create reservation');
       }
 
       setBookingConfirmed(true);
       setStep('confirmation');
       toast.success(t.booking.success.title);
-    } catch {
-      toast.error(t.common.error);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : t.common.error);
     } finally {
       setIsSubmitting(false);
     }
@@ -318,7 +375,9 @@ export function BookingClient({ shop }: BookingClientProps) {
                   <div>
                     <Label className="mb-3 block">{t.booking.selectTime}</Label>
                     {selectedDate ? (
-                      availableTimeSlots.length > 0 ? (
+                      isLoadingSlots ? (
+                        <p className="text-muted-foreground">{t.common.loading}...</p>
+                      ) : availableTimeSlots.length > 0 ? (
                         <div className="grid grid-cols-3 gap-2">
                           {availableTimeSlots.map((time) => (
                             <Button
