@@ -133,12 +133,19 @@ export function BookingClient({ shop }: BookingClientProps) {
 
     setIsSubmitting(true);
     try {
-      const [hours, minutes] = selectedTime.split(':').map(Number);
-      const startDatetime = new Date(selectedDate);
-      startDatetime.setHours(hours, minutes, 0, 0);
+      // Format date as YYYY-MM-DD without timezone conversion
+      const year = selectedDate.getFullYear();
+      const month = String(selectedDate.getMonth() + 1).padStart(2, '0');
+      const day = String(selectedDate.getDate()).padStart(2, '0');
+      const reservationDate = `${year}-${month}-${day}`;
       
-      const endDatetime = new Date(startDatetime);
-      endDatetime.setMinutes(endDatetime.getMinutes() + selectedService.duration_minutes);
+      // Calculate end time
+      const [hours, minutes] = selectedTime.split(':').map(Number);
+      const totalMinutes = hours * 60 + minutes + selectedService.duration_minutes;
+      const endHours = Math.floor(totalMinutes / 60);
+      const endMins = totalMinutes % 60;
+      const endTime = `${String(endHours).padStart(2, '0')}:${String(endMins).padStart(2, '0')}:00`;
+      const startTime = `${selectedTime}:00`;
 
       const response = await fetch('/api/reservations', {
         method: 'POST',
@@ -150,8 +157,9 @@ export function BookingClient({ shop }: BookingClientProps) {
           customerName,
           customerPhone,
           customerNote: customerNote || null,
-          startDatetime: startDatetime.toISOString(),
-          endDatetime: endDatetime.toISOString(),
+          reservationDate,
+          startTime,
+          endTime,
         }),
       });
 

@@ -11,31 +11,21 @@ export async function POST(request: Request) {
       customerName,
       customerPhone,
       customerNote,
-      startDatetime,
-      endDatetime,
+      reservationDate,
+      startTime,
+      endTime,
     } = body;
 
-    if (!profileId || !staffId || !serviceId || !customerName || !customerPhone || !startDatetime || !endDatetime) {
+    if (!profileId || !staffId || !serviceId || !customerName || !customerPhone || !reservationDate || !startTime || !endTime) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
-
-    // Parse the datetime strings to extract date and time components
-    const startDate = new Date(startDatetime);
-    const endDate = new Date(endDatetime);
-    
-    // Format date as YYYY-MM-DD
-    const reservationDate = startDate.toISOString().split('T')[0];
-    
-    // Format times as HH:MM:SS
-    const startTime = startDate.toTimeString().split(' ')[0];
-    const endTime = endDate.toTimeString().split(' ')[0];
 
     // Check for overlapping reservations (prevent double booking)
     const existingReservations = await sql`
       SELECT id FROM reservations
       WHERE staff_id = ${staffId}
       AND reservation_date = ${reservationDate}
-      AND status NOT IN ('cancelled', 'completed')
+      AND status NOT IN ('canceled', 'completed')
       AND (
         (start_time <= ${startTime} AND end_time > ${startTime})
         OR (start_time < ${endTime} AND end_time >= ${endTime})
