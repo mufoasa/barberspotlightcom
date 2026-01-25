@@ -25,7 +25,7 @@ export async function POST(request: Request) {
       SELECT id FROM reservations
       WHERE staff_id = ${staffId}
       AND reservation_date = ${reservationDate}
-      AND status NOT IN ('canceled', 'completed')
+      AND status NOT IN ('cancelled', 'completed')
       AND (
         (start_time <= ${startTime} AND end_time > ${startTime})
         OR (start_time < ${endTime} AND end_time >= ${endTime})
