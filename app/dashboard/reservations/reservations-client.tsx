@@ -35,14 +35,18 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
     if (date instanceof Date) {
       return date.toISOString().split('T')[0];
     }
-    // If it's already a string, just take the date part
     return String(date).split('T')[0];
   }
 
   // Filter reservations based on date
-  const upcomingReservations = reservations.filter(
-    r => getDateStr(r.reservation_date) >= todayStr && r.status !== 'cancelled'
+  const todayReservations = reservations.filter(
+    r => getDateStr(r.reservation_date) === todayStr && r.status !== 'cancelled'
   );
+
+  const upcomingReservations = reservations.filter(
+    r => getDateStr(r.reservation_date) > todayStr && r.status !== 'cancelled'
+  );
+
   const pastReservations = reservations.filter(
     r => getDateStr(r.reservation_date) < todayStr || r.status === 'cancelled'
   );
@@ -71,22 +75,20 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
   function formatDate(dateVal: string | Date) {
     const dateStr = getDateStr(dateVal);
     const date = new Date(dateStr + 'T00:00:00');
-    return date.toLocaleDateString(locale === 'de' ? 'de-DE' : locale === 'sq' ? 'sq-AL' : 'en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-    });
+    return date.toLocaleDateString(
+      locale === 'de' ? 'de-DE' : locale === 'sq' ? 'sq-AL' : 'en-US', 
+      { weekday: 'short', month: 'short', day: 'numeric' }
+    );
   }
 
   function formatTime(timeStr: string) {
-    // timeStr is in HH:MM:SS format
     const [hours, minutes] = timeStr.split(':');
     const date = new Date();
     date.setHours(parseInt(hours), parseInt(minutes));
-    return date.toLocaleTimeString(locale === 'de' ? 'de-DE' : locale === 'sq' ? 'sq-AL' : 'en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+    return date.toLocaleTimeString(
+      locale === 'de' ? 'de-DE' : locale === 'sq' ? 'sq-AL' : 'en-US', 
+      { hour: '2-digit', minute: '2-digit' }
+    );
   }
 
   const statusColors: Record<string, string> = {
@@ -222,8 +224,14 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
 
           <Card>
             <CardContent className="p-0">
-              <Tabs defaultValue="upcoming">
+              <Tabs defaultValue="today">
                 <TabsList className="w-full justify-start rounded-none border-b bg-transparent p-0">
+                  <TabsTrigger 
+                    value="today" 
+                    className="flex-1 md:flex-none rounded-none border-b-2 border-transparent data-[state=active]:border-primary"
+                  >
+                    {t.dashboard.reservations.today || 'Today'} ({todayReservations.length})
+                  </TabsTrigger>
                   <TabsTrigger 
                     value="upcoming" 
                     className="flex-1 md:flex-none rounded-none border-b-2 border-transparent data-[state=active]:border-primary"
@@ -237,6 +245,10 @@ export function ReservationsClient({ reservations, currency }: ReservationsClien
                     {t.dashboard.reservations.past} ({pastReservations.length})
                   </TabsTrigger>
                 </TabsList>
+
+                <TabsContent value="today" className="m-0">
+                  <ReservationList items={todayReservations} />
+                </TabsContent>
                 <TabsContent value="upcoming" className="m-0">
                   <ReservationList items={upcomingReservations} />
                 </TabsContent>
